@@ -1,40 +1,32 @@
-from langchain_openai import ChatOpenAI
-from langchain_core.prompts import ChatPromptTemplate
-from pydantic import BaseModel, Field
 from dotenv import load_dotenv
-import sys
-import os 
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_openai import ChatOpenAI
+from pydantic import BaseModel, Field
+
 load_dotenv()
-
-
-# Add parent directory to path to import ingestion
-sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(__file__))))
-from ingestion import retriever
 
 llm = ChatOpenAI(model="gpt-5.1", temperature=0)
 
+
 class GradeDocuments(BaseModel):
-    """
-    Binary score for relevance check on retrieved documents.
-    """
+    """Binary score for relevance check on retrieved documents."""
 
-    binary_score : str = Field(
-        description = "Binary score for relevance check on retrieved documents, 'yes' or 'no' "
+    binary_score: bool = Field(description="Is the document relevant to the question?")
 
-    )
 
 structured_llm_grader = llm.with_structured_output(GradeDocuments)
 
 system_prompt = """
-You are a grader assesing whether an LLM generation is grounded in / supported by a set of retrieved facts. 
-If the document contains keyword or semantic meaning related t question, grade it as relevant.
-Give a binary score 'yes' or 'no'.'Yes' means that answer is grounded in / supported by the set of facts.
+You are a grader assessing whether a retrieved document is relevant to a user question.
+If the document contains keywords or meaning related to the question, it is relevant.
+The document and the question may be in different languages.
+Answer True if relevant, False otherwise.
 """
 
 grade_prompt = ChatPromptTemplate.from_messages(
     [
-        ('system', system_prompt),
-        ('human', "Retrieved document: {document} User question : {question}")
+        ("system", system_prompt),
+        ("human", "Retrieved document:\n{document}\n\nUser question: {question}"),
     ]
 )
 
