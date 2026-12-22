@@ -1,14 +1,15 @@
-from graph.chains.generation import generation_chain
-from graph.state import GraphState
 from typing import Any, Dict
+
+from graph.chains.generation import format_documents, generation_chain
+from graph.state import GraphState
 
 
 def generate(state: GraphState) -> Dict[str, Any]:
     print("----------GENERATE----------")
-    question = state["question"]
-    documents = state["documents"]
-    
     generation = generation_chain.invoke(
-        {"context": documents,"question":question}
+        {
+            "context": format_documents(state.get("documents", [])),
+            "question": state["question"],
+        }
     )
-    return {"question":question,"documents":documents,"generation":generation}
+    return {"generation": generation, "attempts": state.get("attempts", 0) + 1}
