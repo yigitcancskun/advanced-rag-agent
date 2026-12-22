@@ -29,3 +29,6 @@ view_sqlite.py
 
 # Logs
 *.log
+
+# Ölçüm çıktıları
+eval/results/

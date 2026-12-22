@@ -1,16 +1,24 @@
-from typing import List,  TypedDict
+from typing import TypedDict
 
-class GraphState(TypedDict):
+from langchain_core.documents import Document
+
+
+class GraphState(TypedDict, total=False):
     """
-    Represents the state of a graph
     Attributes:
-        question: question
-        generation: LLM generation
-        web_search: whether to add search or not
-        document: list of documents
+        question: kullanıcının sorusu
+        documents: cevaba bağlam olan dokümanlar
+        generation: LLM cevabı
+        web_search: alakasız doküman çıktı, web araması gerekiyor
+        searched: web araması yapıldı mı
+        attempts: kaç kez cevap üretildi
+        verdict: "useful" | "not_grounded" | "not_useful"
     """
 
     question: str
-    generation: str 
-    web_search: bool 
-    documents : List[str]
+    documents: list[Document]
+    generation: str
+    web_search: bool
+    searched: bool
+    attempts: int
+    verdict: str

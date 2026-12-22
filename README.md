@@ -1,201 +1,97 @@
-# Advanced RAG (Retrieval-Augmented Generation) System
+# Advanced RAG Agent
 
-Bu proje, LangChain ve LangGraph kullanarak gelişmiş bir RAG sistemi oluşturmayı amaçlamaktadır. Sistem, kullanıcı sorularını analiz ederek ya veritabanından ya da web aramasından bilgi çekerek cevap üretir.
+LangGraph ile kurulmuş, kendi cevabını denetleyen bir RAG sistemi. Soruyu vektör
+veritabanına veya web aramasına yönlendirir, bulunan dokümanların alakasını
+değerlendirir, cevabın dokümanlara dayanıp dayanmadığını ve soruyu yanıtlayıp
+yanıtlamadığını kontrol eder.
 
-## Proje Yapisi
+## Akış
 
+```mermaid
+flowchart TD
+  S([Soru]) --> R{Yönlendirici}
+  R -- ajan konuları --> RET[retrieve]
+  R -- diğer --> WEB[web_search]
+  RET --> GD[grade_documents]
+  GD -- hepsi alakalı --> GEN[generate]
+  GD -- alakasız var --> WEB
+  WEB --> GEN
+  GEN --> GG[grade_generation]
+  GG -- dayanaksız --> GEN
+  GG -- yetersiz, web denenmedi --> WEB
+  GG -- yeterli veya deneme hakkı bitti --> E([Cevap])
 ```
-advancedrag/
-├── main.py                     # Ana uygulama dosyasi
-├── ingestion.py                # Veri yukleme ve ChromaDB entegrasyonu
-├── requirements.txt            # Proje bagimliliklari
-├── .env                        # API anahtarlari (gitignore'da)
-├── .gitignore                  # Git ignore dosyasi
-├── chroma_db/                  # ChromaDB veritabani (gitignore'da)
-└── graph/
-    ├── __init__.py
-    ├── state.py                # Graph state tanimlari
-    ├── node_constants.py       # Node sabitleri
-    ├── graph.py                # LangGraph workflow tanimlari
-    ├── chains/
-    │   ├── __init__.py
-    │   ├── router.py           # Soru yonlendirme chain'i
-    │   ├── generation.py       # Cevap uretme chain'i
-    │   ├── retrieval_grader.py # Dokuman alakalilik degerlendirme
-    │   ├── hallucination_grader.py # Halusinasyon kontrolu
-    │   └── answer_grader.py    # Cevap kalite degerlendirme
-    └── nodes/
-        ├── __init__.py
-        ├── retrieve.py         # Vectorstore'dan veri cekme
-        ├── generate.py         # LLM ile cevap uretme
-        ├── grade_documents.py  # Dokuman degerlendirme
-        └── web_search.py       # Web aramasi (DuckDuckGo)
-```
+
+Toplam üretim sayısı `MAX_ATTEMPTS = 3` ile sınırlı. Kontrolden geçemeyen cevap
+uyarıyla birlikte gösterilir.
 
 ## Kurulum
 
-### 1. Gerekli paketleri yukleyin
+Python 3.12 gerekir.
 
 ```bash
-python -m venv venv
-source venv/bin/activate
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-pip install duckduckgo-search ddgs
+cp .env.example .env             # OPENAI_API_KEY değerini doldur
+python ingestion.py              # sources.txt içindeki sayfaları indeksler
+python main.py "Yapay zeka ajanı nedir?"
 ```
 
-### 2. .env dosyasi olusturun
+Web araması DuckDuckGo ile yapılır, ayrı bir anahtar gerekmez.
 
-```
-OPENAI_API_KEY=your_api_key_here
-```
+## Ölçüm
 
-### 3. Uygulamayi calistirin
+`eval/questions.jsonl` içinde 26 soru var: 20'si indekslenen üç kaynaktan, 6'sı
+web aramasından cevaplanması gereken sorular.
 
 ```bash
-python main.py
+python -m eval.evaluate                   # tam ölçüm
+python -m eval.evaluate --retrieval-only  # yalnızca doküman bulma
+python -m eval.evaluate --limit 3         # hızlı deneme
 ```
 
-## Yapilan Adimlar
+| Metrik | Anlamı |
+| --- | --- |
+| `routing_accuracy` | Soru doğru kaynağa yönlendirildi mi |
+| `retrieval_hit_rate` | Beklenen kaynaktan kanıt metnini içeren parça bulundu mu |
+| `answer_accuracy` | LLM hakemine göre cevap referansla uyuşuyor mu |
+| `verified_rate` | Cevap sistemin kendi kontrolünden geçti mi |
+| `avg_attempts` | Soru başına ortalama üretim sayısı |
+| `web_search_rate` | Web aramasına başvurulan soru oranı |
 
-### 1. Proje Yapisinin Olusturulmasi
+`answer_accuracy` bir LLM hakemine dayanır; sonuçları `eval/results/` altındaki
+ayrıntı dosyasından elle de kontrol et.
 
-- `venv` sanal ortami olusturuldu ve aktive edildi
-- `requirements.txt` dosyasi olusturuldu ve gerekli paketler eklendi
-- `.env` ve `.gitignore` dosyalari olusturuldu
+## Testler
 
-### 2. Veri Yukleme (Ingestion)
-
-- `ingestion.py` dosyasi olusturuldu
-- Web sayfasindan icerik cekmek icin `WebBaseLoader` kullanildi
-- Metin parcalama icin `RecursiveCharacterTextSplitter` kullanildi
-- `ChromaDB` vector veritabanina embedding'ler kaydedildi
-- `OpenAIEmbeddings` ile vektorlestirme yapildi
-
-### 3. Graph State Tanimlari
-
-- `graph/state.py` dosyasi olusturuldu
-- `GraphState` TypedDict tanimi yapildi (question, generation, web_search, documents)
-
-### 4. Router Chain Olusturma
-
-- `graph/chains/router.py` dosyasi olusturuldu
-- `RouteQuery` Pydantic modeli tanimlandi (vectorstore veya websearch)
-- Kullanici sorusunu analiz edip yonlendiren chain olusturuldu
-
-### 5. Generation Chain Olusturma
-
-- `graph/chains/generation.py` dosyasi olusturuldu
-- `ChatPromptTemplate` ile prompt tanimlandi
-- `StrOutputParser` ile cikti parse edildi
-
-### 6. Retrieval Grader Olusturma
-
-- `graph/chains/retrieval_grader.py` dosyasi olusturuldu
-- `GradeDocuments` Pydantic modeli tanimlandi
-- Dokumanlarin soruyla alakali olup olmadigini degerlendiren chain olusturuldu
-
-### 7. Hallucination Grader Olusturma
-
-- `graph/chains/hallucination_grader.py` dosyasi olusturuldu
-- `GradeHallucinations` Pydantic modeli tanimlandi
-- Uretilen cevabin gerceklere dayanip dayanmadigini kontrol eden chain olusturuldu
-
-### 8. Answer Grader Olusturma
-
-- `graph/chains/answer_grader.py` dosyasi olusturuldu
-- `GradeAnswer` Pydantic modeli tanimlandi
-- Cevabin soruyu adresleyip adreslemedigini degerlendiren chain olusturuldu
-
-### 9. Node Fonksiyonlari Olusturma
-
-- `graph/nodes/retrieve.py` - Vectorstore'dan dokuman cekme
-- `graph/nodes/generate.py` - LLM ile cevap uretme
-- `graph/nodes/grade_documents.py` - Dokumanlari degerlendirme ve filtreleme
-- `graph/nodes/web_search.py` - DuckDuckGo ile web aramasi (Tavily yerine ucretsiz alternatif)
-
-### 10. LangGraph Workflow Olusturma
-
-- `graph/graph.py` dosyasi olusturuldu
-- `StateGraph` ile workflow tanimlandi
-- Conditional entry point ile soru yonlendirme eklendi
-- Node'lar arasi edge'ler tanimlandi
-- Hallucination ve answer grading ile kalite kontrolu eklendi
-
-### 11. Web Search Entegrasyonu
-
-- Tavily yerine DuckDuckGo kullanildi (ucretsiz, API key gerektirmez)
-- `langchain_community.tools.DuckDuckGoSearchResults` kullanildi
-
-## Kullanilan Teknolojiler
-
-- **Python 3.12**
-- **LangChain** - LLM orkestrasyon
-- **LangGraph** - State machine workflow
-- **ChromaDB** - Vector veritabani
-- **OpenAI GPT** - Dil modeli
-- **DuckDuckGo** - Web aramasi
-- **Pydantic** - Veri validasyonu
-
-## Workflow Akisi
-
-```
-                    +------------------+
-                    |   User Question  |
-                    +--------+---------+
-                             |
-                    +--------v---------+
-                    |   Route Question |
-                    +--------+---------+
-                             |
-              +--------------+--------------+
-              |                             |
-     +--------v--------+           +--------v--------+
-     |   Vectorstore   |           |   Web Search    |
-     +--------+--------+           +--------+--------+
-              |                             |
-     +--------v--------+                    |
-     | Grade Documents |                    |
-     +--------+--------+                    |
-              |                             |
-              +-------------+---------------+
-                            |
-                   +--------v--------+
-                   |    Generate     |
-                   +--------+--------+
-                            |
-                   +--------v--------+
-                   | Check Hallucin. |
-                   +--------+--------+
-                            |
-                   +--------v--------+
-                   |  Grade Answer   |
-                   +--------+--------+
-                            |
-                   +--------v--------+
-                   |     Output      |
-                   +-----------------+
+```bash
+pytest
 ```
 
-## Ornek Kullanim
+Testler API anahtarı ve internet istemez; LLM, arama ve embedding yerine sahte
+bileşenler kullanır.
 
-```python
-from graph.graph import app
+## Yapı
 
-result = app.invoke(input={"question": "What is AI agent?"})
-print(result)
 ```
-
-## Notlar
-
-- `.env` dosyasinda `OPENAI_API_KEY` tanimlanmis olmalidir
-- ChromaDB veritabani `chroma_db/` klasorunde saklanir
-- Web aramasi icin internet baglantisi gereklidir
+├── main.py              # komut satırı girişi
+├── ingestion.py         # sayfaları indirip Chroma'ya yazar
+├── sources.txt          # indekslenen URL'ler
+├── graph/
+│   ├── graph.py         # LangGraph akışı
+│   ├── state.py
+│   ├── chains/          # yönlendirici, üretim ve değerlendirici chain'ler
+│   └── nodes/
+├── eval/                # soru seti ve ölçüm betiği
+└── tests/
+```
 
 ---
 
-Bu proje, Atil Samancioglu'nun "Yapay Zeka Uygulamalari: Langchain, RAG, LLM Orchestration" kursundan alinmistir.
-
-
+Projenin temeli, Atıl Samancıoğlu'nun "Yapay Zeka Uygulamaları: LangChain, RAG,
+LLM Orchestration" kursuna dayanır. Akıştaki düzeltmeler, testler ve ölçüm
+altyapısı sonradan eklenmiştir.
 
 ## Star History
 

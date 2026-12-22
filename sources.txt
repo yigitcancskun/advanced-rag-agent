@@ -1,0 +1,4 @@
+# Her satıra bir URL. Değiştirdikten sonra `python ingestion.py` çalıştır.
+https://nurettinalabay.com.tr/yapay-zeka-ajanlari/
+https://lilianweng.github.io/posts/2023-06-23-agent/
+https://www.anthropic.com/engineering/building-effective-agents
