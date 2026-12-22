@@ -1,9 +1,9 @@
-from ingestion import retriever
+from typing import Any, Dict
+
 from graph.state import GraphState
-from typing import Dict,Any
+from ingestion import get_retriever
+
 
 def retrieve(state: GraphState) -> Dict[str, Any]:
     print("------------RETRIEVE-----------")
-    question = state["question"]
-    documents = retriever.invoke(question)
-    return {"question": question, "documents": documents}
+    return {"documents": get_retriever().invoke(state["question"])}
