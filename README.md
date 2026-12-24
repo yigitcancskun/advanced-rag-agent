@@ -13,7 +13,7 @@ veritabanına veya web aramasına yönlendirir, bulunan dokümanların alakasın
 değerlendirir, cevabın dokümanlara dayanıp dayanmadığını ve soruyu yanıtlayıp
 yanıtlamadığını kontrol eder.
 
-<!-- sahne: soru -->
+<p align="center"><img src="assets/readme/soru.gif" width="840" alt="&quot;Yapay zeka ajanı nedir?&quot; sorusu yağmurlu bir akşamda bir kütüphaneye geliyor. Baykuş kütüphaneci soruyu raydan rafa yolluyor. Raftan gelen parçalardan biri sepete düşüyor, web'den bir kâğıt ekleniyor. Bunlara bakılarak yazılan cevaba onay damgası vuruluyor ve sayfa sorana dönüyor."></p>
 
 Tek bir soruyu baştan sona izleyelim: "Yapay zeka ajanı nedir?" Soru önce nereye
 bakılacağını öğrenir, bulunanlar elenir, yazılan cevap da gösterilmeden önce
@@ -22,7 +22,7 @@ cevabın kaçıncı denemede geçeceğine her çalıştırmada dil modeli karar 
 
 ## 1. Rafa mı, web'e mi?
 
-<!-- sahne: yonlendirici -->
+<p align="center"><img src="assets/readme/yonlendirici.gif" width="840" alt="Yönlendirici baykuş, soru kartını iki raydan rafa gidene yolluyor ve raftan metin parçaları çekiliyor. Tabelalarda &quot;yapay zeka ajanları → raf&quot; ve &quot;diğer her şey → web&quot; yazıyor; web rayı boş kalıyor."></p>
 
 Yönlendirici bir dil modelidir. Yapay zeka ajanlarıyla ilgili soruları, önceden
 indekslenen sayfaların durduğu rafa (Chroma), diğer her şeyi web aramasına
@@ -30,7 +30,7 @@ gönderir. Bizim sorumuzdan beklenen yol raftır.
 
 ## 2. Gelenler eleniyor
 
-<!-- sahne: eleme -->
+<p align="center"><img src="assets/readme/eleme.gif" width="840" alt="Baykuş, raftan gelen parçaları tek tek soruyla karşılaştırıyor. İlgili olanlar tepside kalıyor, ilgisiz bulunan biri sepete düşüyor. Bunun üzerine web'e de bakılıyor ve gelen tek kâğıt tepsideki parçaların yanına ekleniyor."></p>
 
 Raftan gelen parçalar tek tek soruyla karşılaştırılır ve ilgisiz olanlar atılır.
 Tek bir parça bile elenirse web'de de arama yapılır; sonuç, kalan parçaların
@@ -38,7 +38,7 @@ yanına eklenir.
 
 ## 3. Cevap kendini kontrol ediyor
 
-<!-- sahne: kontrol -->
+<p align="center"><img src="assets/readme/kontrol.gif" width="840" alt="Cevap iki kapıdan sırayla geçiyor: &quot;belgelere dayanıyor mu?&quot; ve &quot;soruyu yanıtlıyor mu?&quot; İlk deneme birinci kapıda kalıp buruşturuluyor. İkinci deneme iki kapıdan da geçip onay damgası alıyor."></p>
 
 Cevap yalnızca eldeki belgelere bakılarak yazılır. Sonra önce belgelere dayanıp
 dayanmadığı, ardından soruyu yanıtlayıp yanıtlamadığı sorulur. Belgelere
@@ -47,7 +47,7 @@ bakılmadıysa, önce web'de arama yapılır.
 
 ## 4. En fazla üç deneme
 
-<!-- sahne: uc-deneme -->
+<p align="center"><img src="assets/readme/uc-deneme.gif" width="840" alt="Üç cevap denemesi de kapıdan dönüyor ve üç deneme kutusu doluyor. Son cevap terminalde şu uyarıyla gösteriliyor: &quot;Uyarı: bu cevap kalite kontrolünden geçemedi (not_grounded).&quot;"></p>
 
 Toplam üretim sayısı `MAX_ATTEMPTS = 3` ile sınırlı. Kontrolden geçemeyen cevap
 uyarıyla birlikte gösterilir.
