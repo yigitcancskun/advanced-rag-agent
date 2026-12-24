@@ -13,6 +13,45 @@ veritabanına veya web aramasına yönlendirir, bulunan dokümanların alakasın
 değerlendirir, cevabın dokümanlara dayanıp dayanmadığını ve soruyu yanıtlayıp
 yanıtlamadığını kontrol eder.
 
+<!-- sahne: soru -->
+
+Tek bir soruyu baştan sona izleyelim: "Yapay zeka ajanı nedir?" Soru önce nereye
+bakılacağını öğrenir, bulunanlar elenir, yazılan cevap da gösterilmeden önce
+kontrol edilir. Aşağıdaki yolculuk temsilîdir; hangi parçanın eleneceğine ve
+cevabın kaçıncı denemede geçeceğine her çalıştırmada dil modeli karar verir.
+
+## 1. Rafa mı, webe mi?
+
+<!-- sahne: yonlendirici -->
+
+Yönlendirici bir dil modelidir. Yapay zeka ajanlarıyla ilgili soruları, önceden
+indekslenen sayfaların durduğu rafa (Chroma), diğer her şeyi web aramasına
+gönderir. Bizim sorumuzdan beklenen yol raftır.
+
+## 2. Gelenler eleniyor
+
+<!-- sahne: eleme -->
+
+Raftan gelen parçalar tek tek soruyla karşılaştırılır ve ilgisiz olanlar atılır.
+Tek bir parça bile elenirse web'de de arama yapılır; sonuç, kalan parçaların
+yanına eklenir.
+
+## 3. Cevap kendini kontrol ediyor
+
+<!-- sahne: kontrol -->
+
+Cevap yalnızca eldeki belgelere bakılarak yazılır. Sonra önce belgelere dayanıp
+dayanmadığı, ardından soruyu yanıtlayıp yanıtlamadığı sorulur. Belgelere
+dayanmayan cevap yeniden yazılır; soruyu yanıtlamayan cevap için, henüz
+bakılmadıysa, önce web'de arama yapılır.
+
+## 4. En fazla üç deneme
+
+<!-- sahne: uc-deneme -->
+
+Toplam üretim sayısı `MAX_ATTEMPTS = 3` ile sınırlı. Kontrolden geçemeyen cevap
+uyarıyla birlikte gösterilir.
+
 ## Akış
 
 ```mermaid
@@ -29,9 +68,6 @@ flowchart TD
   GG -- yetersiz, web denenmedi --> WEB
   GG -- yeterli veya deneme hakkı bitti --> E([Cevap])
 ```
-
-Toplam üretim sayısı `MAX_ATTEMPTS = 3` ile sınırlı. Kontrolden geçemeyen cevap
-uyarıyla birlikte gösterilir.
 
 ## Kurulum
 
