@@ -1,5 +1,13 @@
 # Advanced RAG Agent
 
+<p align="left">
+  <a href="https://github.com/yigitcancskun/advanced-rag-agent"><img src="https://img.shields.io/badge/GitHub-yigitcancskun%2Fadvanced--rag--agent-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub" /></a>
+  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/LangGraph-1C3C3C?style=flat-square&logo=langgraph&logoColor=white" alt="LangGraph" />
+  <img src="https://img.shields.io/badge/LangChain-1C3C3C?style=flat-square&logo=langchain&logoColor=white" alt="LangChain" />
+  <img src="https://img.shields.io/badge/Chroma-FF6446?style=flat-square" alt="Chroma" />
+</p>
+
 LangGraph ile kurulmuş, kendi cevabını denetleyen bir RAG sistemi. Soruyu vektör
 veritabanına veya web aramasına yönlendirir, bulunan dokümanların alakasını
 değerlendirir, cevabın dokümanlara dayanıp dayanmadığını ve soruyu yanıtlayıp
