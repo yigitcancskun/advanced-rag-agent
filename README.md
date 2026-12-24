@@ -20,7 +20,7 @@ bakılacağını öğrenir, bulunanlar elenir, yazılan cevap da gösterilmeden 
 kontrol edilir. Aşağıdaki yolculuk temsilîdir; hangi parçanın eleneceğine ve
 cevabın kaçıncı denemede geçeceğine her çalıştırmada dil modeli karar verir.
 
-## 1. Rafa mı, webe mi?
+## 1. Rafa mı, web'e mi?
 
 <!-- sahne: yonlendirici -->
 
