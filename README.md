@@ -17,7 +17,7 @@ yanıtlamadığını kontrol eder.
 
 Tek bir soruyu baştan sona izleyelim: "Yapay zeka ajanı nedir?" Soru önce nereye
 bakılacağını öğrenir, bulunanlar elenir, yazılan cevap da gösterilmeden önce
-kontrol edilir. Aşağıdaki yolculuk temsilîdir; hangi parçanın eleneceğine ve
+kontrol edilir. Bu yolculuk temsilîdir; bir parçanın elenip elenmeyeceğine ve
 cevabın kaçıncı denemede geçeceğine her çalıştırmada dil modeli karar verir.
 
 ## 1. Rafa mı, web'e mi?
@@ -26,24 +26,24 @@ cevabın kaçıncı denemede geçeceğine her çalıştırmada dil modeli karar 
 
 Yönlendirici bir dil modelidir. Yapay zeka ajanlarıyla ilgili soruları, önceden
 indekslenen sayfaların durduğu rafa (Chroma), diğer her şeyi web aramasına
-gönderir. Bizim sorumuzdan beklenen yol raftır.
+gönderir. Bizim sorumuz için beklenen yol raftır.
 
 ## 2. Gelenler eleniyor
 
 <p align="center"><img src="assets/readme/eleme.gif" width="840" alt="Baykuş, raftan gelen parçaları tek tek soruyla karşılaştırıyor. İlgili olanlar tepside kalıyor, ilgisiz bulunan biri sepete düşüyor. Bunun üzerine web'e de bakılıyor ve gelen tek kâğıt tepsideki parçaların yanına ekleniyor."></p>
 
 Raftan gelen parçalar tek tek soruyla karşılaştırılır ve ilgisiz olanlar atılır.
-Tek bir parça bile elenirse web'de de arama yapılır; sonuç, kalan parçaların
-yanına eklenir.
+Tek bir parça bile elenirse web'de de arama yapılır; sonuç, ayrıca elenmeden
+kalan parçaların yanına eklenir.
 
 ## 3. Cevap kendini kontrol ediyor
 
 <p align="center"><img src="assets/readme/kontrol.gif" width="840" alt="Cevap iki kapıdan sırayla geçiyor: &quot;belgelere dayanıyor mu?&quot; ve &quot;soruyu yanıtlıyor mu?&quot; İlk deneme birinci kapıda kalıp buruşturuluyor. İkinci deneme iki kapıdan da geçip onay damgası alıyor."></p>
 
-Cevap yalnızca eldeki belgelere bakılarak yazılır. Sonra önce belgelere dayanıp
-dayanmadığı, ardından soruyu yanıtlayıp yanıtlamadığı sorulur. Belgelere
-dayanmayan cevap yeniden yazılır; soruyu yanıtlamayan cevap için, henüz
-bakılmadıysa, önce web'de arama yapılır.
+Modelden, cevabı yalnızca eldeki belgelere bakarak yazması istenir. Sonra önce
+cevabın belgelere dayanıp dayanmadığı, ardından soruyu yanıtlayıp yanıtlamadığı
+sorulur. Belgelere dayanmayan cevap yeniden yazılır; soruyu yanıtlamayan cevap
+için, henüz bakılmadıysa, önce web'de arama yapılır.
 
 ## 4. En fazla üç deneme
 
