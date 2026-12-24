@@ -13,7 +13,7 @@ veritabanına veya web aramasına yönlendirir, bulunan dokümanların alakasın
 değerlendirir, cevabın dokümanlara dayanıp dayanmadığını ve soruyu yanıtlayıp
 yanıtlamadığını kontrol eder.
 
-<p align="center"><img src="assets/readme/soru.gif" width="840" alt="&quot;Yapay zeka ajanı nedir?&quot; sorusu yağmurlu bir akşamda bir kütüphaneye geliyor. Baykuş kütüphaneci soruyu raydan rafa yolluyor. Raftan gelen parçalardan biri sepete düşüyor, web'den bir kâğıt ekleniyor. Bunlara bakılarak yazılan cevaba onay damgası vuruluyor ve sayfa sorana dönüyor."></p>
+<p align="center"><img src="assets/readme/soru.gif" width="840" alt="&quot;Yapay zeka ajanı nedir?&quot; sorusu yağmurlu bir akşamda bir kütüphaneye geliyor. Baykuş kütüphaneci soruyu raydan rafa yolluyor. Raftan gelen parçalara tek tek bakıyor, biri sepete düşüyor, sonra web'den bir kâğıt ekleniyor. Bunlara bakılarak yazılan cevaba onay damgası vuruluyor ve sayfa sorana dönüyor."></p>
 
 Tek bir soruyu baştan sona izleyelim: "Yapay zeka ajanı nedir?" Soru önce nereye
 bakılacağını öğrenir, bulunanlar elenir, yazılan cevap da gösterilmeden önce
