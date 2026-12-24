@@ -33,8 +33,8 @@ gönderir. Bizim sorumuz için beklenen yol raftır.
 <p align="center"><img src="assets/readme/eleme.gif" width="840" alt="Baykuş, raftan gelen parçaları tek tek soruyla karşılaştırıyor. İlgili olanlar tepside kalıyor, ilgisiz bulunan biri sepete düşüyor. Bunun üzerine web'e de bakılıyor ve gelen tek kâğıt tepsideki parçaların yanına ekleniyor."></p>
 
 Raftan gelen parçalar tek tek soruyla karşılaştırılır ve ilgisiz olanlar atılır.
-Tek bir parça bile elenirse web'de de arama yapılır; sonuç, ayrıca elenmeden
-kalan parçaların yanına eklenir.
+Tek bir parça bile elenirse web'de de arama yapılır; sonuç ayrıca elenmez, kalan
+parçaların yanına eklenir.
 
 ## 3. Cevap kendini kontrol ediyor
 
